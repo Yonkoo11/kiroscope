@@ -56,3 +56,7 @@ plan.md
 .ralph/
 .claudeignore
 CLAUDE.md
+PULSE.md
+DEMO-SCRIPT.md
+DEMO-FOOTGUNS.md
+.demo-rehearsal-state.json

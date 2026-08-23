@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">KiroScope</title>
+  <desc id="description">A continuous proof spine with one joint displaced to the right.</desc>
+  <path d="M24 8V24H40V40H24V56" stroke="#E8AD4A" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>

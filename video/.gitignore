@@ -1,0 +1,6 @@
+node_modules/
+out/
+public/audio/full.mp3
+public/audio/full-paced.mp3
+public/audio/full.vtt
+*.log

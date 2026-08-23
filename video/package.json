@@ -1,0 +1,29 @@
+{
+  "name": "kiroscope-demo-video",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/Root.tsx",
+    "check": "npm run typecheck && node --experimental-strip-types scripts/check-video.ts",
+    "typecheck": "tsc --noEmit",
+    "render": "remotion render src/Root.tsx Main out/demo.mp4 --concurrency 4",
+    "render:social": "remotion render src/Root.tsx Social out/hook-social.mp4 --concurrency 4",
+    "render:all": "npm run render && npm run render:social"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.357",
+    "@remotion/google-fonts": "^4.0.357",
+    "@remotion/media": "^4.0.357",
+    "@remotion/transitions": "^4.0.357",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "remotion": "^4.0.357"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "typescript": "^6.0.2"
+  }
+}

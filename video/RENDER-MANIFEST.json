@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0",
+  "verifiedAt": "2026-08-23T17:58:20Z",
+  "outputs": {
+    "main": {
+      "path": "out/demo.mp4",
+      "sha256": "50465257a1fa2427e0878f227efdd9cbbf83276ac40f454e80155fc6b91a665e",
+      "durationSeconds": 123.562,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "videoCodec": "h264",
+      "audioCodec": "aac",
+      "audioSampleRate": 48000,
+      "audioChannels": 2,
+      "integratedLoudnessLufs": -20,
+      "fullDecodePassed": true
+    },
+    "social": {
+      "path": "out/hook-social.mp4",
+      "sha256": "495cf92c6f1b256c793f499c7aac5aef5dbd145df585e874877a5f2a0b1980eb",
+      "durationSeconds": 10,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "videoCodec": "h264",
+      "audioStreams": 0,
+      "fullDecodePassed": true
+    }
+  }
+}

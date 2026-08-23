@@ -115,6 +115,10 @@ Current local evidence:
 - Semgrep: 230 applicable rules, 0 findings;
 - dependency audit: 0 known vulnerabilities.
 
+## Demo video source
+
+The reproducible Remotion project lives in [`video/`](video/). It builds a 123.562-second 1920×1080 narrated demo and a silent 10-second 1080×1920 social cut from the real report screenshot, actual CLI output, committed Kiro assets, and the selected V2 logo. [`video/RENDER-MANIFEST.json`](video/RENDER-MANIFEST.json) records the locally verified output metadata and hashes; the rendered MP4 files remain local until upload is explicitly approved.
+
 The installed Chrome and Firefox headless binaries crashed in this build environment. The report was visually inspected with isolated Playwright WebKit at 1440×1100 and 390×844; Chrome-specific pixel validation is not claimed.
 
 ## Security boundaries

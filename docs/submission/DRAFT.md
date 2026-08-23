@@ -26,7 +26,7 @@ TypeScript, Node.js 22, AJV/JSON Schema, Vitest, vanilla HTML/CSS/JavaScript, Ki
 
 - Public repository: **not created or published**
 - Live demo: **not deployed**
-- Demo video: **not recorded or uploaded**
+- Demo video: **recorded and verified locally; not uploaded**
 - Team member names and handles: **not yet recorded**
 
 ## Honest limitations

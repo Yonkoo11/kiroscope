@@ -211,3 +211,17 @@ Reviewed on: 2026-08-23
 5. The evidence proves authenticated Kiro review of the committed workflow. It does not prove execution of Web or Mobile clients.
 
 **GO for Phase 2. NO-GO for public submission.** The remaining Phase 5 failures are the approval-gated live deployment and named outreach checks.
+
+---
+
+# Demo Video Production Review
+
+Reviewed on: 2026-08-23
+
+1. The rehearsal gate closed with zero critical footguns after authenticated Kiro evidence passed Phase 2. The live deployment gap remains documented as high and approval-gated.
+2. The standalone Remotion project contains five one-component scenes, centralized content/timing/colors, Whisper-timed sentence subtitles, the selected V2 logo, the real report screenshot, and actual CLI output.
+3. Representative frames from every main scene and the vertical composition were rendered and visually inspected. Static analysis ran 89 rules over 16 video TypeScript targets with 0 findings; the video dependency audit found 0 vulnerabilities.
+4. The main render recovered from one headless-browser crash under machine pressure, completed all 3,705 frames, encoded successfully, and then passed a full decode check. Audio was normalized with measured two-pass EBU R128 processing to −20.0 LUFS.
+5. Final main metadata: 1920×1080, 30 fps, 123.562 seconds, H.264 video, 48 kHz stereo AAC audio. Final social metadata: 1080×1920, 30 fps, 10.000 seconds, H.264 with no audio stream. Both SHA-256 hashes are recorded in `video/RENDER-MANIFEST.json`.
+
+**GO for the local demo artifacts. NO-GO for publication.** Upload, public playback verification, live deployment, outreach, and official submission remain approval-gated.

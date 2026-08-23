@@ -12,12 +12,13 @@
 - [x] Desktop and mobile report screenshots
 - [x] Local submission copy draft
 - [x] Authenticated, read-only Kiro execution evidence
+- [x] Demo rehearsal, reproducible Remotion source, and locally verified 123.562-second demo video
 
 ## Still blocked or approval-gated
 
 - [ ] Public repository and push
 - [ ] Live no-login deployment and URL verification
-- [ ] Demo rehearsal and recorded demo video
+- [ ] Demo video upload and public playback verification
 - [ ] Social and named Kiro-builder outreach
 - [ ] Team names and public handles
 - [ ] Official Google Form submission

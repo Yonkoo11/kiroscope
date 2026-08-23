@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>KiroScope proposals</title>
+    <style>
+      :root {
+        --b: #0c0d0e;
+        --s: #17191b;
+        --t: #ece9e3;
+        --m: #999893;
+        --a: #e8ad4a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 48px;
+        background: var(--b);
+        color: var(--t);
+        font:
+          16px/1.5 "Avenir Next",
+          sans-serif;
+      }
+      h1 {
+        font-size: 36px;
+        letter-spacing: -0.04em;
+      }
+      p {
+        color: var(--m);
+      }
+      main {
+        display: grid;
+        gap: 16px;
+        margin-top: 32px;
+      }
+      .item {
+        display: grid;
+        grid-template-columns: 180px 1fr auto;
+        gap: 24px;
+        align-items: center;
+        padding: 24px;
+        background: var(--s);
+        border-left: 3px solid var(--a);
+      }
+      code {
+        color: var(--a);
+      }
+      a {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        color: var(--t);
+        text-underline-offset: 4px;
+      }
+      @media (max-width: 680px) {
+        body {
+          padding: 24px;
+        }
+        .item {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>KiroScope report directions</h1>
+    <p>Three structurally distinct evidence viewers populated with the same real fixture scenario.</p>
+    <main>
+      <article class="item">
+        <code>DNA-A-S-M-N-X</code>
+        <div>
+          <strong>Proof Spine</strong>
+          <p>Asymmetric trace + selected evidence inspector. Snyk × GitHub × Linear.</p>
+        </div>
+        <a href="proposal-1.html">Open proposal 1</a>
+      </article>
+      <article class="item">
+        <code>DNA-S-B-C-D-E</code>
+        <div>
+          <strong>Evidence Dossier</strong>
+          <p>Editorial, reading-first artifact. Snyk × Socket × newspaper.</p>
+        </div>
+        <a href="proposal-2.html">Open proposal 2</a>
+      </article>
+      <article class="item">
+        <code>DNA-G-H-I-M-R</code>
+        <div>
+          <strong>Conformance Ledger</strong>
+          <p>Dense raw grid with proof rail. GitHub Actions × Bloomberg × Vercel.</p>
+        </div>
+        <a href="proposal-3.html">Open proposal 3</a>
+      </article>
+    </main>
+  </body>
+</html>

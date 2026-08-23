@@ -1,0 +1,380 @@
+<!doctype html>
+<!--
+ DESIGN PROPOSAL #3 — Conformance Ledger
+ DNA: DNA-G-H-I-M-R
+ UX: Entry opens a dense ledger; keyboard-select a row; right rail exposes proof; replay checksum is the exit.
+ States: loading scan bars, empty command hint, invalid red ledger row with recovery, populated result.
+ Research: GitHub run tables + Bloomberg density + Vercel monochrome restraint.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>KiroScope — Conformance Ledger</title>
+    <style>
+      :root {
+        --b: #090a09;
+        --s: #111310;
+        --e: #191c18;
+        --t: #e4e9df;
+        --m: #8d9588;
+        --lime: #b9d36a;
+        --bad: #ef8175;
+        --rule: rgba(228, 233, 223, 0.11);
+        --r0: 0;
+        --r1: 4px;
+        --u: 4px;
+        --mono: "Courier New", Courier, monospace;
+        --display: "Arial Narrow", "Avenir Next Condensed", sans-serif;
+        --ease: cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: var(--b);
+        color-scheme: dark;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--t);
+        font: 14px/1.5 var(--mono);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        background:
+          repeating-linear-gradient(
+            0deg,
+            rgba(185, 211, 106, 0.025) 0,
+            rgba(185, 211, 106, 0.025) 1px,
+            transparent 1px,
+            transparent 24px
+          ),
+          radial-gradient(circle at 80% 10%, rgba(185, 211, 106, 0.09), transparent 26%), var(--b);
+      }
+      .dna {
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        z-index: 8;
+        padding: 8px 12px;
+        border: 1px solid var(--rule);
+        background: var(--b);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+      }
+      .topline {
+        height: 4px;
+        background: var(--lime);
+        box-shadow: 0 0 28px rgba(185, 211, 106, 0.16);
+      }
+      header {
+        min-height: 80px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        padding: 16px 32px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .wordmark {
+        font: 800 24px/1 var(--display);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .wordmark span {
+        color: var(--lime);
+      }
+      .run {
+        margin-right: 160px;
+        color: var(--m);
+        font-size: 12px;
+        text-align: right;
+      }
+      .run b {
+        color: var(--t);
+        font-weight: 400;
+      }
+      .verdict {
+        padding: 32px;
+        display: grid;
+        grid-template-columns: minmax(280px, 1.2fr) minmax(240px, 0.8fr);
+        gap: 32px;
+        border-bottom: 1px solid var(--rule);
+      }
+      h1 {
+        margin: 0;
+        font: 800 clamp(36px, 6vw, 76px)/0.92 var(--display);
+        text-transform: uppercase;
+        letter-spacing: -0.025em;
+      }
+      .bad {
+        color: var(--bad);
+      }
+      .checksum {
+        align-self: end;
+      }
+      .checksum label {
+        display: block;
+        color: var(--m);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .hash {
+        margin-top: 8px;
+        color: var(--lime);
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      .ticks {
+        height: 24px;
+        margin-top: 16px;
+        background: repeating-linear-gradient(90deg, var(--lime) 0 2px, transparent 2px 12px);
+        opacity: 0.45;
+        animation: signal 2.8s var(--ease) infinite alternate;
+      }
+      .ledger {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 360px;
+        min-height: 520px;
+      }
+      .table-wrap {
+        overflow: auto;
+      }
+      .table-head,
+      .row {
+        min-width: 720px;
+        display: grid;
+        grid-template-columns: 72px 150px minmax(240px, 1fr) 140px;
+        padding: 0 24px;
+        align-items: center;
+      }
+      .table-head {
+        height: 48px;
+        color: var(--m);
+        border-bottom: 1px solid var(--rule);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .row {
+        min-height: 72px;
+        border-bottom: 1px solid var(--rule);
+        cursor: pointer;
+        transition:
+          background 150ms var(--ease),
+          transform 150ms var(--ease);
+      }
+      .row[aria-selected="true"] {
+        background: rgba(185, 211, 106, 0.07);
+        box-shadow: inset 3px 0 var(--lime);
+      }
+      .index {
+        color: var(--m);
+      }
+      .client {
+        color: var(--lime);
+      }
+      .path {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      .status {
+        color: var(--bad);
+        text-transform: uppercase;
+        font-size: 12px;
+      }
+      .status::before {
+        content: "[x] ";
+        color: var(--bad);
+      }
+      aside {
+        padding: 24px;
+        border-left: 1px solid var(--rule);
+        background: rgba(17, 19, 16, 0.86);
+      }
+      aside h2 {
+        margin: 0 0 24px;
+        font: 800 20px/1.2 var(--display);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .field {
+        padding: 16px 0;
+        border-top: 1px solid var(--rule);
+      }
+      .field b {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--m);
+        font-size: 12px;
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .field span,
+      .field a {
+        color: var(--t);
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      .field a {
+        text-decoration-color: var(--lime);
+        text-underline-offset: 4px;
+      }
+      .replay {
+        margin-top: 24px;
+        padding: 16px;
+        border: 1px solid rgba(185, 211, 106, 0.28);
+        color: var(--lime);
+      }
+      .replay strong {
+        display: block;
+        font: 800 16px var(--display);
+        text-transform: uppercase;
+      }
+      .replay span {
+        color: var(--m);
+        font-size: 12px;
+      }
+      .hidden-nav {
+        position: fixed;
+        left: 16px;
+        bottom: 16px;
+        z-index: 6;
+      }
+      .hidden-nav button {
+        min-width: 48px;
+        min-height: 48px;
+        border: 1px solid var(--rule);
+        border-radius: var(--r1);
+        background: var(--e);
+        color: var(--t);
+        font: 18px var(--mono);
+        cursor: pointer;
+        transition:
+          transform 150ms var(--ease),
+          box-shadow 150ms var(--ease);
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 0;
+        box-shadow: 0 0 0 3px rgba(185, 211, 106, 0.42);
+      }
+      button:active {
+        transform: scale(0.97);
+        transition-duration: 80ms;
+      }
+      @keyframes signal {
+        to {
+          opacity: 0.8;
+          transform: scaleX(0.985);
+        }
+      }
+      footer {
+        padding: 16px 32px;
+        border-top: 1px solid var(--rule);
+        color: var(--m);
+        font-size: 12px;
+      }
+      @media (hover: hover) {
+        .row:hover {
+          background: var(--e);
+        }
+        .hidden-nav button:hover {
+          transform: translateY(-1px);
+          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        }
+      }
+      @media (max-width: 800px) {
+        header {
+          padding: 16px;
+        }
+        .run {
+          display: none;
+        }
+        .verdict {
+          grid-template-columns: 1fr;
+          padding: 32px 16px;
+        }
+        .ledger {
+          grid-template-columns: 1fr;
+        }
+        .table-head,
+        .row {
+          min-width: 0;
+          grid-template-columns: 44px 100px 1fr;
+        }
+        .table-head > *:last-child,
+        .row > *:last-child {
+          display: none;
+        }
+        aside {
+          border-left: 0;
+          border-top: 1px solid var(--rule);
+        }
+        .dna {
+          position: absolute;
+        }
+        footer {
+          padding: 16px 72px 16px 16px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition-duration: 0ms !important;
+          transform: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topline"></div>
+    <div class="dna">DNA-G-H-I-M-R</div>
+    <header>
+      <div class="wordmark">Kiro<span>Scope</span> / ledger</div>
+      <div class="run">RUN <b>4CFB8C0A</b><br />CATALOG <b>2026.08.23</b></div>
+    </header>
+    <section class="verdict">
+      <h1>2 <span class="bad">breaks</span><br />on web.</h1>
+      <div class="checksum">
+        <label>Bundle checksum / semantic replay</label>
+        <div class="hash">d31a7646 f3905a1c 8d67220e a03f7e91</div>
+        <div class="ticks"></div>
+      </div>
+    </section>
+    <main class="ledger">
+      <section class="table-wrap" aria-label="Compatibility ledger">
+        <div class="table-head">
+          <span>No.</span><span>Client</span><span>Committed input</span><span>Verdict</span>
+        </div>
+        <div class="row" tabindex="0" aria-selected="true">
+          <span class="index">001</span><span class="client">WEB@26.08</span
+          ><span class="path">.kiro/hooks/evidence-guard.kiro.hook</span><span class="status">unsupported</span>
+        </div>
+        <div class="row" tabindex="0" aria-selected="false">
+          <span class="index">002</span><span class="client">WEB@26.08</span
+          ><span class="path">.kiro/settings/mcp.json</span><span class="status">unsupported</span>
+        </div>
+      </section>
+      <aside>
+        <h2>Proof / 001</h2>
+        <div class="field"><b>Rule</b><span>KIRO-HOOK-001</span></div>
+        <div class="field"><b>Evidence class</b><span>authoritative-static</span></div>
+        <div class="field">
+          <b>Official source</b
+          ><a href="https://kiro.dev/docs/cli/chat/configuration/">kiro.dev/docs/cli/chat/configuration/</a>
+        </div>
+        <div class="field"><b>Recovery</b><span>Provide a supported Web control. Do not claim the hook ran.</span></div>
+        <div class="replay"><strong>Replay identical</strong><span>graph + catalog recomputed offline</span></div>
+      </aside>
+    </main>
+    <footer>
+      State map: loading = scan-bar rows / empty = command hint / invalid = bounded error row + recovery. Inspired by
+      GitHub Actions, Bloomberg density, and Vercel restraint.
+    </footer>
+    <div class="hidden-nav"><button aria-label="Open report menu">≡</button></div>
+  </body>
+</html>

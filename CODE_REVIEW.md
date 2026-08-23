@@ -59,3 +59,52 @@ Reviewed commits: `9001b01..18d925f`
 10. **Go/No-Go decision** (ready for ship-checklist?)
 
     **NO-GO for the final ship checklist. GO for Phase 2 implementation.** Phase 1 is locally verified, but the complete hackathon product has not passed Phases 2-6.
+
+---
+
+# Phase 2 Kiro Workflow Review
+
+Reviewed commit: `1f1476d`
+
+1. **Prerequisites verification** (CLI installed, git status)
+
+   The approved architecture/security records and committed project are present. Kiro CLI is installed but unauthenticated. CodeRabbit remains unavailable because the inspected official 0.7.5 archive failed macOS strict signature verification; it was not executed. The documented fallback review ran against committed code.
+
+2. **Review execution results** (raw output summary)
+
+   ESLint and strict TypeScript passed. Semgrep ran 89 applicable rules over 22 tracked TypeScript/JavaScript files with 0 findings. The Kiro depth check validated seven assets, the MCP protocol test executed initialize/list/call plus the oversized-input case, and provenance checks covered all three rules.
+
+3. **Issue categorization** (Critical/High/Medium/Low)
+
+   Critical: 0. High: 2 boundary issues found during implementation review—unbounded JSON-RPC request lines and unbounded official-page response bodies. Medium: 0. Low: 0.
+
+4. **Critical issues fixed** (list with verification)
+
+   None existed.
+
+5. **High-priority issues** (fixed or deferred with docs)
+
+   Both were fixed before commit: requests are capped at 64 KiB and tested; remote bodies are streamed and capped at 256 KiB before decoding. Redirects fail, fetches time out, URLs come only from a fixed official-domain map, and network reads are not auto-approved. Deferred high issues: 0.
+
+6. **Re-review verification** (issues resolved count)
+
+   Resolved: 2 high. Remaining known critical/high: 0. Formatting, lint, typecheck, local Kiro workflow checks, core coverage, and Semgrep passed after the fixes.
+
+7. **Before/after comparison** (improvement metrics)
+
+   Before: an MCP peer or oversized upstream page could grow memory without an application limit. After: both boundaries have explicit byte caps and safe error responses; the oversized request has an executable regression check.
+
+8. **Ship checklist update** (integration confirmation)
+
+   - [x] Kiro assets and local MCP behavior reviewed.
+   - [x] Critical/high implementation findings resolved.
+   - [x] Static security scan has 0 findings.
+   - [ ] Authenticated Kiro execution evidence is absent, so Phase 2 and final shipping remain blocked.
+
+9. **Documentation** (`CODE_REVIEW.md` updated)
+
+   This addendum records the executable MCP boundaries, their fixes, scan scope, and the remaining authentication gate.
+
+10. **Go/No-Go decision** (ready for ship-checklist?)
+
+    **NO-GO.** Local Phase 2 implementation may be retained, but authenticated Kiro execution and Phases 3-6 remain incomplete.

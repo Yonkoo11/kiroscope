@@ -22,4 +22,4 @@ npm run test:kiro-workflow
 npm run test:provenance
 ```
 
-These tests prove the committed asset structure and local MCP behavior. They do not prove an authenticated Kiro client session, and KiroScope does not label them that way.
+These tests prove the committed asset structure and local MCP behavior. Separately, an authenticated Kiro CLI 2.19.1 session read the allowlisted Kiro assets and assessed their spec-to-ship coherence without write or command tools. [The non-sensitive execution record](../.kiro/evidence/kiro-execution.json) binds that review to artifact hashes and a passing Phase 1 gate; it does not claim that Kiro executed Web or Mobile clients.

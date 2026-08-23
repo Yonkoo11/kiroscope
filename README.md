@@ -90,7 +90,7 @@ Kiro is both the subject of the product and the project workflow:
 
 `npm run test:kiro-workflow` executes the local steering/hook/agent/MCP acceptance path. `npm run check:kiro-depth` and `npm run test:provenance` verify the committed Kiro surface area and official rule sources.
 
-Current limitation: the repository does **not** contain authenticated Kiro CLI execution evidence. Local Kiro workflow fixtures are tested, but this README does not claim an authenticated sponsor-platform run occurred.
+Current limitation: an authenticated Kiro CLI 2.19.1 session performed a read-only review of the committed spec, steering, hook, reviewer, and MCP configuration; it did not execute Web or Mobile clients. The non-sensitive execution record in [`.kiro/evidence/kiro-execution.json`](.kiro/evidence/kiro-execution.json) binds that run to the reviewed artifact hashes and a passing Phase 1 gate without containing account data.
 
 See [the Kiro workflow walkthrough](docs/kiro-workflow.md) for the asset-to-test map.
 
@@ -99,6 +99,7 @@ See [the Kiro workflow walkthrough](docs/kiro-workflow.md) for the asset-to-test
 ```bash
 npm run check
 ./verify.sh phase-1
+./verify.sh phase-2
 ./verify.sh phase-3
 ./verify.sh phase-4
 ```
@@ -108,6 +109,7 @@ Current local evidence:
 - 31 tests across 10 files;
 - coverage: 88.30% statements, 77.16% branches, 93.47% functions, 95.04% lines;
 - Phase 1: 4/4 predicates;
+- Phase 2: 5/5 predicates;
 - Phase 3: 4/4 predicates;
 - Phase 4: 3/3 predicates;
 - Semgrep: 230 applicable rules, 0 findings;

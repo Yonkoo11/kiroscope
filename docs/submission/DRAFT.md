@@ -16,6 +16,8 @@ Every verdict binds the exact project path to a client version, official source,
 
 Kiro is load-bearing in both the product and its workflow: committed specs define the invariants, steering enforces evidence policy, a hook requests real conformance gates, a read-only compatibility agent explains findings, and a bounded MCP server exposes allowlisted official Kiro documentation. The static report requires no login and clearly distinguishes generated replayed evidence from an uploaded bundle that has not been replayed in-browser.
 
+An authenticated Kiro CLI 2.19.1 session reviewed the committed spec, steering, hook, reviewer, and MCP configuration in read-only mode. Its non-sensitive execution record binds the review to the reviewed artifact hashes and a passing Phase 1 gate.
+
 ## Technology
 
 TypeScript, Node.js 22, AJV/JSON Schema, Vitest, vanilla HTML/CSS/JavaScript, Kiro specs, steering, hooks, custom agents, and MCP.
@@ -30,5 +32,5 @@ TypeScript, Node.js 22, AJV/JSON Schema, Vitest, vanilla HTML/CSS/JavaScript, Ki
 ## Honest limitations
 
 - KiroScope uses authoritative static rules for unavailable cloud clients; it does not claim CI executed Web or Mobile.
-- Authenticated Kiro CLI execution evidence is not yet present.
+- The authenticated Kiro review validates the committed workflow assets; it does not claim that Kiro executed Web or Mobile clients.
 - Chrome-specific screenshot validation is not proven in the build environment; isolated WebKit validation passed.

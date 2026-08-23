@@ -11,10 +11,10 @@
 - [x] Apache-2.0 license, contributing guide, security policy, and threat model
 - [x] Desktop and mobile report screenshots
 - [x] Local submission copy draft
+- [x] Authenticated, read-only Kiro execution evidence
 
 ## Still blocked or approval-gated
 
-- [ ] Authenticated Kiro execution evidence
 - [ ] Public repository and push
 - [ ] Live no-login deployment and URL verification
 - [ ] Demo rehearsal and recorded demo video

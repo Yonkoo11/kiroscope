@@ -196,4 +196,18 @@ Review date: 2026-08-23
 
 4. **Go/No-Go**
 
-   **GO for the local judge package. NO-GO for public submission.** Phase 5 is 3/5: live deployment and named outreach remain approval-gated, and authenticated Kiro execution evidence is still absent from Phase 2.
+   **GO for the local judge package. NO-GO for public submission.** Phase 5 is 3/5: live deployment and named outreach remain approval-gated.
+
+---
+
+# Authenticated Kiro Execution Closure
+
+Reviewed on: 2026-08-23
+
+1. Kiro CLI 2.19.1 authentication was confirmed without displaying account details.
+2. An authenticated, read-only Kiro session read the seven allowlisted project assets and assessed the spec-to-ship workflow as coherent. The session had only the `fs_read` tool and was not allowed to edit files or run commands.
+3. `.kiro/evidence/kiro-execution.json` records the execution time, tool, spec path, passing Phase 1 state, and SHA-256 bindings for six reviewed assets. The checker recomputes every hash from a repository-contained real path.
+4. `npm run check:kiro-execution`, `npm run check:kiro-depth`, and `./verify.sh phase-2` pass; Phase 2 is 5/5.
+5. The evidence proves authenticated Kiro review of the committed workflow. It does not prove execution of Web or Mobile clients.
+
+**GO for Phase 2. NO-GO for public submission.** The remaining Phase 5 failures are the approval-gated live deployment and named outreach checks.

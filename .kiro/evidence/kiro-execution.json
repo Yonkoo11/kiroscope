@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "tool": "kiro-cli",
+  "authenticated": true,
+  "executedAt": "2026-08-23T17:07:35Z",
+  "spec": ".kiro/specs/kiroscope",
+  "phaseOnePassed": true,
+  "artifactHashes": {
+    ".kiro/specs/kiroscope/requirements.md": "15a146e18295240b8441c69b184a82473556ecd25d2b8226b942eeb68cb36334",
+    ".kiro/specs/kiroscope/design.md": "2478d4e4b335c97f57526e4a71fde4fb9398925caec02db1fab613aca7f8f068",
+    ".kiro/steering/evidence-policy.md": "7a049ea9b16ac702809149db68192e58c5be89fc982ea38d503c4088268c13fc",
+    ".kiro/hooks/conformance-gate.kiro.hook": "d2946f8958cb59006914fa5bd7d65a357727c54b5370723490a5238286395ab4",
+    ".kiro/agents/compatibility-reviewer.md": "174d58685bd8d5200fb9b1615658c399cc760ea7a3b249ba3f60a073b2a42444",
+    ".kiro/settings/mcp.json": "bced1c1d0e877cee248658183c4dab7b7acbd9a5a91fe1ae24768f8b834e92b3"
+  }
+}

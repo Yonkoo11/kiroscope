@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0.0",
+  "catalogVersion": "2026.08.23",
+  "sources": [
+    {
+      "id": "kiro-config-scopes",
+      "url": "https://kiro.dev/docs/cli/chat/configuration/",
+      "retrievedAt": "2026-08-23T10:30:00Z",
+      "sourceVersion": "page updated 2026-08",
+      "contentHash": "ad444e08ad9ffb1b54965078ca9392aa423c09a67f78244f61c0793cf4f80602"
+    },
+    {
+      "id": "kiro-custom-agents",
+      "url": "https://kiro.dev/docs/custom-agents/",
+      "retrievedAt": "2026-08-23T10:30:00Z",
+      "sourceVersion": "page updated 2026-08",
+      "contentHash": "cfc4c31608a111689b48cb8d45a772be45208d19716fd6166e6bd03d5f1746c7"
+    },
+    {
+      "id": "kiro-hooks-surfaces",
+      "url": "https://kiro.dev/docs/cli/chat/configuration/",
+      "retrievedAt": "2026-08-23T10:30:00Z",
+      "sourceVersion": "page updated 2026-08",
+      "contentHash": "5d8e7a0d2585f9f6c678dfedf88cfe6325c758579f217af598aa8195c6ceae93"
+    }
+  ],
+  "rules": [
+    {
+      "id": "KIRO-MCP-001",
+      "assetKind": "mcp",
+      "targets": [
+        { "surface": "web", "clientVersion": "web@2026.08" },
+        { "surface": "mobile", "clientVersion": "mobile@2026.08" }
+      ],
+      "outcome": "unsupported",
+      "critical": true,
+      "sourceId": "kiro-config-scopes",
+      "remediation": "Do not rely on project mcp.json for Web or Mobile; use a supported surface-specific tool path and keep the result unprobed until executed."
+    },
+    {
+      "id": "KIRO-AGENT-001",
+      "assetKind": "agent",
+      "targets": [
+        { "surface": "web", "clientVersion": "web@2026.08" },
+        { "surface": "mobile", "clientVersion": "mobile@2026.08" }
+      ],
+      "outcome": "unsupported",
+      "critical": true,
+      "sourceId": "kiro-custom-agents",
+      "remediation": "Move essential behavior into project steering or skills supported by the target surface; do not claim the custom agent ran."
+    },
+    {
+      "id": "KIRO-HOOK-001",
+      "assetKind": "hook",
+      "targets": [
+        { "surface": "web", "clientVersion": "web@2026.08" },
+        { "surface": "mobile", "clientVersion": "mobile@2026.08" }
+      ],
+      "outcome": "unsupported",
+      "critical": true,
+      "sourceId": "kiro-hooks-surfaces",
+      "remediation": "Treat hook-enforced behavior as unavailable on Web and Mobile and provide an explicit supported control for those surfaces."
+    }
+  ]
+}

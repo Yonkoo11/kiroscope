@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "fixtures": [
+    {
+      "id": "clean-steering",
+      "path": "clean-steering",
+      "license": "CC0-1.0",
+      "origin": "Synthetic KiroScope fixture created during the 2026 Ready, Spec, Ship competition period.",
+      "synthetic": true,
+      "expectedViolations": []
+    },
+    {
+      "id": "mcp-on-web",
+      "path": "mcp-on-web",
+      "license": "CC0-1.0",
+      "origin": "Synthetic KiroScope fixture planted from Kiro configuration-scope documentation.",
+      "synthetic": true,
+      "expectedViolations": [
+        { "ruleId": "KIRO-MCP-001", "surface": "web", "clientVersion": "web@2026.08", "state": "unsupported", "assetPath": ".kiro/settings/mcp.json" }
+      ]
+    },
+    {
+      "id": "agent-on-mobile",
+      "path": "agent-on-mobile",
+      "license": "CC0-1.0",
+      "origin": "Synthetic KiroScope fixture planted from Kiro custom-agent surface documentation.",
+      "synthetic": true,
+      "expectedViolations": [
+        { "ruleId": "KIRO-AGENT-001", "surface": "mobile", "clientVersion": "mobile@2026.08", "state": "unsupported", "assetPath": ".kiro/agents/remediator.md" }
+      ]
+    },
+    {
+      "id": "hook-on-web",
+      "path": "hook-on-web",
+      "license": "CC0-1.0",
+      "origin": "Synthetic KiroScope fixture planted from Kiro configuration-scope documentation.",
+      "synthetic": true,
+      "expectedViolations": [
+        { "ruleId": "KIRO-HOOK-001", "surface": "web", "clientVersion": "web@2026.08", "state": "unsupported", "assetPath": ".kiro/hooks/evidence-guard.kiro.hook" }
+      ]
+    }
+  ]
+}

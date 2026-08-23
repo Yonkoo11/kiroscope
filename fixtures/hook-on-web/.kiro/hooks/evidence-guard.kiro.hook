@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "name": "Fixture evidence guard",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": ["schemas/**/*.json"] },
+  "then": { "type": "askAgent", "prompt": "Run the fixture schema check." }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kiroscope.dev/schemas/replay-result/v1.json",
+  "title": "KiroScope Replay Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "status", "originalHash", "recomputedHash", "differences", "exitClassification"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "status": { "enum": ["identical", "mismatch"] },
+    "originalHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "recomputedHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "differences": { "type": "array", "items": { "type": "string", "maxLength": 500 } },
+    "exitClassification": { "enum": ["compatible", "incompatible", "indeterminate", "invalid"] }
+  }
+}

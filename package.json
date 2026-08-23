@@ -1,0 +1,48 @@
+{
+  "name": "kiroscope",
+  "version": "0.1.0",
+  "description": "Evidence-backed compatibility checks for committed Kiro project configuration.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check:schemas": "node --experimental-strip-types scripts/check-schemas.ts",
+    "check:fixtures": "node --experimental-strip-types scripts/check-fixtures.ts",
+    "check:threat-model": "node --experimental-strip-types scripts/check-threat-model.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:phase1": "vitest run tests/phase1.test.ts tests/replay.test.ts tests/filesystem-boundary.test.ts tests/schema-contract.test.ts",
+    "test:fixtures": "node --experimental-strip-types scripts/test-fixtures.ts",
+    "test:replay": "node --experimental-strip-types scripts/test-replay.ts",
+    "test:security": "node --experimental-strip-types scripts/test-security.ts",
+    "test:coverage": "vitest run --coverage",
+    "check": "npm run check:schemas && npm run check:fixtures && npm run check:threat-model && npm run format:check && npm run lint && npm run typecheck && npm run test:coverage"
+  },
+  "files": [
+    "dist",
+    "schemas",
+    "rules"
+  ],
+  "license": "Apache-2.0",
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.2.0",
+    "@vitest/coverage-v8": "^4.1.11",
+    "eslint": "^10.9.0",
+    "eslint-plugin-no-secrets": "^2.3.3",
+    "eslint-plugin-security": "^4.0.1",
+    "prettier": "^3.9.6",
+    "typescript": "^6.0.2",
+    "typescript-eslint": "^8.67.0",
+    "vitest": "^4.1.11"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kiroscope.dev/schemas/error/v1.json",
+  "title": "KiroScope Error",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "code", "message", "exitClassification"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "code": {
+      "enum": [
+        "USAGE_INVALID",
+        "INPUT_INVALID",
+        "ROOT_UNSAFE",
+        "ASSET_MALFORMED",
+        "INPUT_LIMIT_EXCEEDED",
+        "CATALOG_INVALID",
+        "SOURCE_STALE",
+        "PROBE_UNAVAILABLE",
+        "PROBE_FAILED",
+        "EXPORT_FAILED",
+        "BUNDLE_INVALID",
+        "INTEGRITY_FAILED",
+        "REPLAY_MISMATCH",
+        "INTERNAL_FAILURE"
+      ]
+    },
+    "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "details": { "type": "array", "maxItems": 50, "items": { "type": "string", "maxLength": 500 } },
+    "recovery": { "type": "string", "maxLength": 500 },
+    "exitClassification": { "enum": ["usage", "incompatible", "indeterminate", "invalid", "internal"] }
+  }
+}

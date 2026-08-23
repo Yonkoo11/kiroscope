@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "fixture-readonly": {
+      "command": "fixture-mcp",
+      "args": ["--read-only"],
+      "disabled": true
+    }
+  }
+}

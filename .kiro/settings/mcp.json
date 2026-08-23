@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "kiro-docs": {
+      "command": "node",
+      "args": ["scripts/kiro-docs-mcp.mjs"],
+      "disabled": false,
+      "autoApprove": ["list_kiro_sources"],
+      "disabledTools": []
+    }
+  }
+}

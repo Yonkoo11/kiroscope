@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "name": "KiroScope conformance gate",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "src/evidence/**/*.ts",
+      "src/replay/**/*.ts",
+      "src/rules/**/*.ts",
+      "rules/**/*.json",
+      "schemas/**/*.json"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Run npm run check and ./verify.sh phase-1. Fix code or tests if either fails; never weaken a predicate or change planted expectations to manufacture a pass. Report both what ran and what did not run."
+  }
+}

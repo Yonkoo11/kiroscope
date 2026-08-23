@@ -40,6 +40,7 @@ checksh phase-1 "evidence replay is deterministic offline" 'npm run test:replay 
 checksh phase-1 "parser cannot escape repository or read user scope" 'npm run test:security -- --case=filesystem-boundary'
 
 checksh phase-2 "Kiro project assets pass sponsor-depth checks" 'npm run check:kiro-depth'
+checksh phase-2 "authenticated Kiro execution evidence exists" 'npm run check:kiro-execution'
 checksh phase-2 "Kiro specs contain requirements design and tasks" 'test -s .kiro/specs/kiroscope/requirements.md && test -s .kiro/specs/kiroscope/design.md && test -s .kiro/specs/kiroscope/tasks.md'
 checksh phase-2 "steering hook agent and MCP fixtures execute" 'npm run test:kiro-workflow'
 checksh phase-2 "every Kiro verdict has versioned provenance" 'npm run test:provenance'

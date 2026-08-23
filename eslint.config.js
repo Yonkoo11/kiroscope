@@ -6,8 +6,23 @@ import tseslint from "typescript-eslint";
 export default tseslint.config(
   { ignores: ["coverage/**", "dist/**", "node_modules/**", "fixtures/**", "eslint.config.js"] },
   js.configs.recommended,
-  ...tseslint.configs.strictTypeChecked,
-  ...tseslint.configs.stylisticTypeChecked,
+  {
+    files: ["scripts/**/*.mjs"],
+    languageOptions: {
+      globals: {
+        AbortSignal: "readonly",
+        Buffer: "readonly",
+        fetch: "readonly",
+        process: "readonly",
+        TextDecoder: "readonly",
+        Uint8Array: "readonly",
+      },
+    },
+    plugins: { security },
+    rules: { ...security.configs.recommended.rules, "security/detect-non-literal-fs-filename": "off" },
+  },
+  ...tseslint.configs.strictTypeChecked.map((config) => ({ ...config, files: ["**/*.ts"] })),
+  ...tseslint.configs.stylisticTypeChecked.map((config) => ({ ...config, files: ["**/*.ts"] })),
   {
     files: ["**/*.ts"],
     languageOptions: {

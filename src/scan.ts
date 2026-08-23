@@ -17,6 +17,6 @@ export async function scanRepository({ root, surfaces }: ScanOptions): Promise<E
   const [assets, catalog] = await Promise.all([readRepositoryAssets(root), loadDefaultCatalog()]);
   const parsed = parseKiroAssets(assets);
   const graph = buildCapabilityGraph(parsed);
-  const checks = evaluateCompatibility(graph, parsed, catalog, uniqueSurfaces);
+  const checks = evaluateCompatibility(graph, catalog, uniqueSurfaces);
   return createEvidenceBundle(graph, checks, catalog, uniqueSurfaces);
 }

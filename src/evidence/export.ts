@@ -24,6 +24,7 @@ export function createEvidenceBundle(
       toolVersion: "0.1.0",
     },
     graph,
+    catalog,
     checks,
   };
   return { ...content, bundleHash: hashCanonical(content) };

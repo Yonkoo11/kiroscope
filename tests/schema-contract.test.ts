@@ -16,6 +16,7 @@ describe("exported JSON contracts", () => {
     const ajv = new Ajv2020({ allErrors: true, strict: true });
     (addFormats as unknown as (instance: Ajv2020) => void)(ajv);
     ajv.addSchema(await loadSchema("capability-graph.schema.json"));
+    ajv.addSchema(await loadSchema("rule-catalog.schema.json"));
     const validateBundle = ajv.compile(await loadSchema("evidence-bundle.schema.json"));
     const validateReplay = ajv.compile(await loadSchema("replay-result.schema.json"));
     const bundle = await scanRepository({

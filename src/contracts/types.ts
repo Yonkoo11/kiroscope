@@ -21,6 +21,7 @@ export interface CapabilityNode {
   scope: "project";
   path: string;
   contentHash: string;
+  malformed: boolean;
 }
 
 export interface CapabilityGraph {
@@ -78,6 +79,7 @@ export interface EvidenceBundle {
     toolVersion: string;
   };
   graph: CapabilityGraph;
+  catalog: RuleCatalog;
   checks: EvidenceCheck[];
   bundleHash: string;
 }

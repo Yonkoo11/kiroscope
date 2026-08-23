@@ -12,13 +12,14 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "kind", "scope", "path", "contentHash"],
+        "required": ["id", "kind", "scope", "path", "contentHash", "malformed"],
         "properties": {
           "id": { "type": "string", "minLength": 1 },
           "kind": { "enum": ["steering", "skill", "mcp", "agent", "hook", "spec"] },
           "scope": { "const": "project" },
           "path": { "type": "string", "pattern": "^\\.kiro/", "not": { "pattern": "(^|/)\\.\\.(/|$)" } },
-          "contentHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+          "contentHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "malformed": { "type": "boolean" }
         }
       }
     },

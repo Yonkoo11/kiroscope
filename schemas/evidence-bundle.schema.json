@@ -4,7 +4,7 @@
   "title": "KiroScope Evidence Bundle",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "complete", "run", "graph", "checks", "bundleHash"],
+  "required": ["schemaVersion", "complete", "run", "graph", "catalog", "checks", "bundleHash"],
   "properties": {
     "schemaVersion": { "const": "1.0.0" },
     "complete": { "const": true },
@@ -25,6 +25,7 @@
       }
     },
     "graph": { "$ref": "https://kiroscope.dev/schemas/capability-graph/v1.json" },
+    "catalog": { "$ref": "https://kiroscope.dev/schemas/rule-catalog/v1.json" },
     "checks": {
       "type": "array",
       "items": {

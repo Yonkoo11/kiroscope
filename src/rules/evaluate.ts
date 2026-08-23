@@ -1,4 +1,4 @@
-import type { CapabilityGraph, EvidenceCheck, ParsedAsset, RuleCatalog, Surface } from "../contracts/types.js";
+import type { CapabilityGraph, EvidenceCheck, RuleCatalog, Surface } from "../contracts/types.js";
 import { hashCanonical, sha256 } from "../evidence/canonical.js";
 
 type UnhashedCheck = Omit<EvidenceCheck, "verdictHash">;
@@ -9,12 +9,10 @@ function finalizeCheck(check: UnhashedCheck): EvidenceCheck {
 
 export function evaluateCompatibility(
   graph: CapabilityGraph,
-  parsedAssets: ParsedAsset[],
   catalog: RuleCatalog,
   surfaces: Surface[],
 ): EvidenceCheck[] {
   const selected = new Set(surfaces);
-  const malformed = new Set(parsedAssets.filter(({ malformed: value }) => value).map(({ path }) => path));
   const sourceIds = new Set(catalog.sources.map(({ id }) => id));
   const checks: EvidenceCheck[] = [];
   for (const node of graph.nodes) {
@@ -23,7 +21,7 @@ export function evaluateCompatibility(
       const source = catalog.sources.find(({ id }) => id === rule.sourceId);
       if (source === undefined) throw new Error(`Rule ${rule.id} references missing source ${rule.sourceId}`);
       for (const target of rule.targets.filter(({ surface }) => selected.has(surface))) {
-        const state = malformed.has(node.path) ? "malformed" : rule.outcome;
+        const state = node.malformed ? "malformed" : rule.outcome;
         const check: UnhashedCheck = {
           id: `check-${sha256(`${rule.id}:${target.clientVersion}:${node.path}`).slice(0, 16)}`,
           ruleId: rule.id,

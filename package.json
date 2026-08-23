@@ -25,6 +25,9 @@
     "check:kiro-depth": "node --experimental-strip-types scripts/check-kiro-depth.ts",
     "check:kiro-execution": "node --experimental-strip-types scripts/check-kiro-execution.ts",
     "check:brand": "node --experimental-strip-types scripts/check-brand.ts",
+    "check:readme": "node --experimental-strip-types scripts/check-readme.ts",
+    "check:public-tree": "node --experimental-strip-types scripts/check-public-tree.ts",
+    "check:secrets": "node --experimental-strip-types scripts/check-secrets.ts",
     "export:brand": "node scripts/export-logo.mjs",
     "build": "tsc -p tsconfig.build.json && node scripts/build-report.mjs",
     "format": "prettier --write .",
@@ -43,6 +46,7 @@
     "test:cold-install": "npm run build --silent && node --experimental-strip-types scripts/test-cold-install.ts",
     "test:report": "npm run build --silent && vitest run tests/report-viewer.test.ts",
     "test:a11y": "vitest run tests/report-accessibility.test.ts",
+    "test:judge-journey": "npm run build --silent && node --experimental-strip-types scripts/test-judge-journey.ts",
     "test:coverage": "vitest run --coverage",
     "check": "npm run check:schemas && npm run check:fixtures && npm run check:threat-model && npm run format:check && npm run lint && npm run typecheck && npm run test:coverage"
   },

@@ -166,3 +166,34 @@ Review date: 2026-08-23
 10. **Go/No-Go decision**
 
     **GO for retaining Phase 3. NO-GO for final shipping.** Phase 3 is locally proven, but Phase 2 authentication and Phases 4-6 are not complete.
+
+---
+
+# Phase 4–5 Brand and Judge-Package Review
+
+Review date: 2026-08-23
+
+1. **Review scope**
+
+   Final logo export/check code, report brand integration, README and Kiro workflow documentation, public-tree/secret gates, and the local judge journey.
+
+2. **Issues found and fixed**
+
+   - Medium: the first native SVG thumbnail export reported alpha but painted an opaque white canvas. It was rejected during the 16px visual proof. A deterministic RGBA renderer now exports the exact final geometry, and `check:brand` asserts both transparent corner alpha and an opaque Signal Amber mark pixel.
+   - Medium: the report Content Security Policy originally used `img-src 'none'`; adding the selected mark would have blocked it. The policy now permits only same-origin images, and the report build/test requires the copied SVG.
+   - Low: security lint flagged dynamic buffer indexing in the raster exporter/check. Buffer read/write methods replaced dynamic property access; strict lint now passes with zero warnings.
+
+3. **Re-review evidence**
+
+   - Phase 4: 3/3 predicates pass.
+   - Full suite: 31 tests pass with 88.30% statement, 77.16% branch, 93.47% function, and 95.04% line coverage.
+   - README: 8 required sections and 11 local links validated.
+   - Public tree: 114 intended files checked; required deliverables present and internal build controls absent.
+   - Secret gate: 103 public text files scanned; no credential patterns found. Paths resembling environment or key files are rejected before content reads.
+   - Judge journey: build, incompatible scan, evidence export, identical offline replay, and report assets pass.
+   - Semgrep: 230 applicable rules over 104 targets, 0 findings.
+   - Dependency audit: 0 known vulnerabilities.
+
+4. **Go/No-Go**
+
+   **GO for the local judge package. NO-GO for public submission.** Phase 5 is 3/5: live deployment and named outreach remain approval-gated, and authenticated Kiro execution evidence is still absent from Phase 2.

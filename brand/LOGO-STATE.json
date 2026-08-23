@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "currentPhase": "checkpoint-b",
+  "logo_forge": {
+    "conceptApproved": true,
+    "variantsGenerated": 3,
+    "selectedVariant": null,
+    "recommendedVariant": "brand/explorations/logo-v2.svg"
+  },
+  "artifacts": {
+    "brandTruth": "brand/BRAND-TRUTH.md",
+    "artDirection": "brand/ART-DIRECTION.md",
+    "critique": "brand/CRITIQUE.md",
+    "gallery": "screenshots/logo-mockups/checkpoint-b.png"
+  }
+}

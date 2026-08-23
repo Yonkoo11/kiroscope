@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title">
+  <title id="title">KiroScope displaced proof joint, signal variant</title>
+  <path d="M20 8V22H40V42H20V56" stroke="#ECE9E3" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <rect x="15" y="3" width="10" height="10" fill="#ECE9E3"/>
+  <rect x="34" y="26" width="12" height="12" fill="#E8AD4A"/>
+  <rect x="15" y="51" width="10" height="10" fill="#ECE9E3"/>
+</svg>

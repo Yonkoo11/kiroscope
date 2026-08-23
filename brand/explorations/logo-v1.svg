@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title">
+  <title id="title">KiroScope displaced proof joint, monoline variant</title>
+  <path d="M20 8V22H40V42H20V56" stroke="#E8AD4A" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+  <rect x="16" y="4" width="8" height="8" fill="#E8AD4A"/>
+  <rect x="36" y="28" width="8" height="8" fill="#E8AD4A"/>
+  <rect x="16" y="52" width="8" height="8" fill="#E8AD4A"/>
+</svg>

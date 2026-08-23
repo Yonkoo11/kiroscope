@@ -51,7 +51,7 @@ checksh phase-3 "all explicit unhappy paths pass" 'npm run test:failure-states'
 checksh phase-3 "library and report viewer build" 'npm run build && test -s dist/cli/index.js && test -s dist/report/index.html'
 
 checksh phase-4 "selected brand assets survive the 16px gate" 'npm run check:brand'
-checksh phase-4 "three proposals and one recorded selection exist" 'test -s proposals/option-a.html && test -s proposals/option-b.html && test -s proposals/option-c.html && test -s brand/SELECTION.md'
+checksh phase-4 "three proposals and one recorded selection exist" 'test -s proposals/proposal-1.html && test -s proposals/proposal-2.html && test -s proposals/proposal-3.html && test -s brand/SELECTION.md'
 checksh phase-4 "report viewer states and accessibility pass" 'npm run test:report && npm run test:a11y'
 
 checksh phase-5 "public repository package is complete" 'test -s README.md && test -s LICENSE && test -s CONTRIBUTING.md && test -s SECURITY.md && test -d .kiro && test -d fixtures'

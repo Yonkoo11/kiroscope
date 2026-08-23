@@ -108,3 +108,61 @@ Reviewed commit: `1f1476d`
 10. **Go/No-Go decision** (ready for ship-checklist?)
 
     **NO-GO.** Local Phase 2 implementation may be retained, but authenticated Kiro execution and Phases 3-6 remain incomplete.
+
+---
+
+# Phase 3 CLI and Report Review
+
+Review date: 2026-08-23
+
+1. **Prerequisites verification**
+
+   The Phase 1 security design and Phase 2 Kiro workflow remain present. CodeRabbit was not used because the inspected official archive previously failed strict macOS signature verification. The fallback review combined strict TypeScript, ESLint security rules, Semgrep, dependency audit, adversarial tests, and manual boundary review.
+
+2. **Review execution results**
+
+   - Full project check: 31 tests across 10 files passed.
+   - Coverage: 88.30% statements, 77.16% branches, 93.47% functions, 95.04% lines; all frozen thresholds passed.
+   - Phase 3 verification: 4/4 predicates passed, including cold package install and explicit unhappy paths.
+   - Report integrity: 2 tests passed; all three generated fixture bundles independently validate and replay identically.
+   - Accessibility: 3 tests passed, including contrast, semantic states, motion, focus, and touch-target contracts.
+   - UI Revamp automated audit: 0 violations.
+   - Semgrep: 230 applicable rules over 73 targets, 0 findings.
+   - `npm audit --audit-level=moderate`: 0 vulnerabilities.
+
+3. **Issue categorization**
+
+   Critical: 0. High: 0. Medium: 2 truthfulness/integration issues caught during review. Low: 0 known code findings.
+
+4. **Critical issues fixed**
+
+   None existed.
+
+5. **High-priority issues**
+
+   None found or deferred. CLI inputs have explicit file-size and symlink boundaries, output writes are atomic, operational errors use bounded envelopes, uploaded report data is capped and structurally validated, official links are restricted to `https://kiro.dev/docs/`, values render through `textContent`, and the report ships a restrictive content security policy.
+
+6. **Medium issues fixed and re-reviewed**
+
+   - The first report build combined three assets and scanned both surfaces, correctly producing six evaluations but violating the immutable three-planted-case demo contract. The build now preserves three independent fixture bundles and three independent replay results; regression tests require exactly three total checks.
+   - The first visual capture used an occupied port and rendered an unrelated local application. Those images were rejected. The active Vite port was resolved from process output and KiroScope was recaptured and inspected at 1440×1100 and 390×844 with isolated Playwright WebKit.
+
+7. **Before/after comparison**
+
+   Before: no installable CLI contract, no report build, and no executable report-state or accessibility proof. After: the packed CLI installs in scratch space, uses stable exit classifications, builds a report from replayed evidence, accepts bounded local bundles without claiming browser replay, and passes automated plus visual validation.
+
+8. **Ship checklist update**
+
+   - [x] CLI package, cold install, failure states, library export, and report build reviewed.
+   - [x] Generated evidence preserves the three real fixture/replay boundaries.
+   - [x] Static security, dependency, integrity, accessibility, and coverage gates pass.
+   - [ ] Chrome-specific pixel validation is not proven: installed Chrome and Firefox headless binaries crashed with exit 134; isolated WebKit passed.
+   - [ ] Authenticated Kiro execution evidence, final brand assets, public documentation, deployment, demo, and submission remain gated.
+
+9. **Documentation**
+
+   `CODE_REVIEW.md`, `brand/SELECTION.md`, and the internal UI audit record the exact implementation state, corrected verification mistake, browser evidence, and remaining gates.
+
+10. **Go/No-Go decision**
+
+    **GO for retaining Phase 3. NO-GO for final shipping.** Phase 3 is locally proven, but Phase 2 authentication and Phases 4-6 are not complete.

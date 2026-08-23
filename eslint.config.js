@@ -21,6 +21,17 @@ export default tseslint.config(
     plugins: { security },
     rules: { ...security.configs.recommended.rules, "security/detect-non-literal-fs-filename": "off" },
   },
+  {
+    files: ["report/**/*.js"],
+    languageOptions: {
+      globals: {
+        document: "readonly",
+        FileReader: "readonly",
+        URL: "readonly",
+        window: "readonly",
+      },
+    },
+  },
   ...tseslint.configs.strictTypeChecked.map((config) => ({ ...config, files: ["**/*.ts"] })),
   ...tseslint.configs.stylisticTypeChecked.map((config) => ({ ...config, files: ["**/*.ts"] })),
   {

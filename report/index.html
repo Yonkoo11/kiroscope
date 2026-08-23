@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="description" content="Inspect KiroScope compatibility evidence and its offline replay result." />
+    <title>KiroScope — Evidence report</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="data.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to evidence</a>
+    <div class="shell">
+      <aside class="rail" aria-label="Evidence run">
+        <header class="brand" aria-label="KiroScope"><span>Kiro</span><strong>Scope</strong></header>
+        <div class="run-context">
+          <p class="label">Evidence run</p>
+          <p class="run-id numeric" id="run-id">Loading…</p>
+        </div>
+        <nav class="surface-list" id="surface-list" aria-label="Client versions"></nav>
+        <div class="rail-action">
+          <label class="file-button" for="bundle-file">Open bundle</label>
+          <input id="bundle-file" type="file" accept="application/json,.json" aria-describedby="file-guidance" />
+          <p id="file-guidance">JSON · maximum 2 MB</p>
+        </div>
+      </aside>
+
+      <main id="main-content" tabindex="-1">
+        <div id="status" class="status" role="status" aria-live="polite">
+          <span class="status-mark" aria-hidden="true"></span>
+          Loading generated fixture evidence…
+        </div>
+
+        <section id="report" hidden>
+          <header class="verdict-header">
+            <p class="eyebrow" id="evidence-class">Evidence</p>
+            <h1 id="verdict-title">Compatibility evidence</h1>
+            <dl class="context" aria-label="Report context">
+              <div>
+                <dt>Catalog</dt>
+                <dd id="catalog-version">—</dd>
+              </div>
+              <div>
+                <dt>Checks</dt>
+                <dd id="check-count">—</dd>
+              </div>
+              <div>
+                <dt>Bundle</dt>
+                <dd id="bundle-hash">—</dd>
+              </div>
+            </dl>
+          </header>
+
+          <div class="workspace">
+            <section aria-labelledby="trace-title">
+              <h2 class="section-label" id="trace-title">Compatibility proof trace</h2>
+              <div class="trace" id="trace"></div>
+            </section>
+
+            <aside class="inspector" aria-labelledby="detail-title" aria-live="polite">
+              <p class="inspector-kicker">Selected proof</p>
+              <h2 id="detail-title">—</h2>
+              <dl class="facts">
+                <div class="fact">
+                  <dt>Committed input</dt>
+                  <dd><code id="detail-path">—</code></dd>
+                </div>
+                <div class="fact">
+                  <dt>Rule outcome</dt>
+                  <dd id="detail-rule">—</dd>
+                </div>
+                <div class="fact">
+                  <dt>Official source</dt>
+                  <dd><a id="detail-source" rel="noreferrer">—</a><span id="detail-retrieved"></span></dd>
+                </div>
+                <div class="fact">
+                  <dt>Remediation</dt>
+                  <dd id="detail-remediation">—</dd>
+                </div>
+                <div class="fact">
+                  <dt>Verdict hash</dt>
+                  <dd><code id="detail-hash">—</code></dd>
+                </div>
+              </dl>
+              <div class="seal" id="replay-seal">
+                <span aria-hidden="true">✓</span><span id="replay-label">Replay status</span>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="empty" id="empty-state" hidden aria-labelledby="empty-title">
+          <p class="eyebrow">No evidence loaded</p>
+          <h1 id="empty-title">Open a complete KiroScope bundle.</h1>
+          <p>
+            The report stays local to this browser. Generate evidence with <code>kiroscope scan</code>, then choose the
+            JSON file above.
+          </p>
+          <label class="file-button inline-action" for="bundle-file">Choose evidence file</label>
+        </section>
+
+        <section class="empty error" id="error-state" hidden aria-labelledby="error-title" role="alert">
+          <p class="eyebrow">Bundle rejected</p>
+          <h1 id="error-title">This file is not complete KiroScope evidence.</h1>
+          <p id="error-message">Use a bundle emitted by the current CLI and try again.</p>
+          <label class="file-button inline-action" for="bundle-file">Choose another file</label>
+        </section>
+
+        <footer>
+          Generated fixture evidence is built from committed inputs. Uploaded bundles are inspected locally and are not
+          replayed by this browser.
+        </footer>
+      </main>
+    </div>
+    <noscript>This evidence viewer requires JavaScript. Use the KiroScope CLI to replay the bundle offline.</noscript>
+  </body>
+</html>

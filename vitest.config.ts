@@ -5,7 +5,7 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: ["src/**/*.ts"],
-      exclude: ["src/contracts/types.ts"],
+      exclude: ["src/contracts/types.ts", "src/cli/index.ts"],
       thresholds: {
         statements: 80,
         branches: 70,

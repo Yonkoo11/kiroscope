@@ -4,6 +4,17 @@
   "description": "Evidence-backed compatibility checks for committed Kiro project configuration.",
   "type": "module",
   "private": true,
+  "bin": {
+    "kiroscope": "dist/cli/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schemas/*": "./schemas/*",
+    "./rules/*": "./rules/*"
+  },
   "engines": {
     "node": ">=22"
   },
@@ -13,6 +24,7 @@
     "check:threat-model": "node --experimental-strip-types scripts/check-threat-model.ts",
     "check:kiro-depth": "node --experimental-strip-types scripts/check-kiro-depth.ts",
     "check:kiro-execution": "node --experimental-strip-types scripts/check-kiro-execution.ts",
+    "build": "tsc -p tsconfig.build.json && node scripts/build-report.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint . --max-warnings=0",
@@ -24,6 +36,11 @@
     "test:security": "node --experimental-strip-types scripts/test-security.ts",
     "test:kiro-workflow": "node --experimental-strip-types scripts/test-kiro-workflow.ts",
     "test:provenance": "node --experimental-strip-types scripts/test-provenance.ts",
+    "test:cli-contract": "npm run build --silent && vitest run tests/cli-contract.test.ts",
+    "test:failure-states": "npm run build --silent && vitest run tests/failure-states.test.ts",
+    "test:cold-install": "npm run build --silent && node --experimental-strip-types scripts/test-cold-install.ts",
+    "test:report": "npm run build --silent && vitest run tests/report-viewer.test.ts",
+    "test:a11y": "vitest run tests/report-accessibility.test.ts",
     "test:coverage": "vitest run --coverage",
     "check": "npm run check:schemas && npm run check:fixtures && npm run check:threat-model && npm run format:check && npm run lint && npm run typecheck && npm run test:coverage"
   },

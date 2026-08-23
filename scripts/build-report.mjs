@@ -25,6 +25,7 @@ await Promise.all([
   copyFile(resolve(projectRoot, "report/index.html"), resolve(outputRoot, "index.html")),
   copyFile(resolve(projectRoot, "report/styles.css"), resolve(outputRoot, "styles.css")),
   copyFile(resolve(projectRoot, "report/app.js"), resolve(outputRoot, "app.js")),
+  copyFile(resolve(projectRoot, "public/logo.svg"), resolve(outputRoot, "logo.svg")),
   writeFile(resolve(outputRoot, "data.js"), `window.KIROSCOPE_REPORT_DATA = ${JSON.stringify({ cases })};\n`, {
     encoding: "utf8",
     mode: 0o644,

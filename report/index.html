@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <meta name="description" content="Inspect KiroScope compatibility evidence and its offline replay result." />
     <title>KiroScope — Evidence report</title>
@@ -17,7 +17,10 @@
     <a class="skip-link" href="#main-content">Skip to evidence</a>
     <div class="shell">
       <aside class="rail" aria-label="Evidence run">
-        <header class="brand" aria-label="KiroScope"><span>Kiro</span><strong>Scope</strong></header>
+        <header class="brand" aria-label="KiroScope">
+          <img src="logo.svg" alt="" />
+          <span>Kiro</span><strong>Scope</strong>
+        </header>
         <div class="run-context">
           <p class="label">Evidence run</p>
           <p class="run-id numeric" id="run-id">Loading…</p>

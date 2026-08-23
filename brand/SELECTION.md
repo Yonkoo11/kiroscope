@@ -9,3 +9,9 @@ Proposal 2 was credible but read as a static editorial export. Proposal 3 provid
 Validated production implementation: `report/`
 
 Visual validation: Playwright WebKit at 1440×1100 and 390×844 on 2026-08-23. The installed Chrome and Firefox headless binaries crashed with exit 134 and were not counted as browser evidence.
+
+## Logo selection
+
+Selected: **V2 — Solid Ribbon**
+
+V2 preserves the displaced-proof-joint idea as one continuous silhouette and remained coherent at 16px on dark and light contexts. The final refinement centers the path, equalizes the vertical and horizontal stroke weights, and reduces the rightward chamber so it does not read as a flag.

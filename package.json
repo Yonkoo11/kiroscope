@@ -24,6 +24,8 @@
     "check:threat-model": "node --experimental-strip-types scripts/check-threat-model.ts",
     "check:kiro-depth": "node --experimental-strip-types scripts/check-kiro-depth.ts",
     "check:kiro-execution": "node --experimental-strip-types scripts/check-kiro-execution.ts",
+    "check:brand": "node --experimental-strip-types scripts/check-brand.ts",
+    "export:brand": "node scripts/export-logo.mjs",
     "build": "tsc -p tsconfig.build.json && node scripts/build-report.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

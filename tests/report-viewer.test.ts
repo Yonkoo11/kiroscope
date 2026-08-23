@@ -33,10 +33,11 @@ describe("generated report evidence", () => {
   });
 
   it("ships every report asset and never injects evidence as HTML", async () => {
-    const [html, css, app] = await Promise.all([
+    const [html, css, app, logo] = await Promise.all([
       readFile(resolve("dist/report/index.html"), "utf8"),
       readFile(resolve("dist/report/styles.css"), "utf8"),
       readFile(resolve("dist/report/app.js"), "utf8"),
+      readFile(resolve("dist/report/logo.svg"), "utf8"),
     ]);
     expect(html).toContain('id="report"');
     expect(html).toContain('id="empty-state"');
@@ -45,5 +46,6 @@ describe("generated report evidence", () => {
     expect(app).not.toContain("innerHTML");
     expect(app).toContain("textContent");
     expect(app).toContain("MAX_FILE_BYTES");
+    expect(logo).toContain("#E8AD4A");
   });
 });

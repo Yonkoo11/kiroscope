@@ -7,8 +7,15 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
+    <meta property="og:title" content="KiroScope — Replayable compatibility evidence" />
+    <meta
+      property="og:description"
+      content="Inspect versioned Kiro compatibility evidence and replay the verdict offline."
+    />
+    <meta property="og:image" content="https://kiroscope-orynth.netlify.app/og-image.png" />
     <meta name="description" content="Inspect KiroScope compatibility evidence and its offline replay result." />
     <title>KiroScope — Evidence report</title>
+    <link rel="icon" href="logo.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
     <script src="data.js" defer></script>
     <script src="app.js" defer></script>
@@ -117,6 +124,10 @@
         <footer>
           Generated fixture evidence is built from committed inputs. Uploaded bundles are inspected locally and are not
           replayed by this browser.
+          <span aria-hidden="true"> · </span>
+          <a href="https://github.com/Yonkoo11/kiroscope" rel="noreferrer">Source on GitHub</a>
+          <span aria-hidden="true"> · </span>
+          <a href="https://x.com/soligxbt" rel="noreferrer">@soligxbt</a>
         </footer>
       </main>
     </div>
